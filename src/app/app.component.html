@@ -1,0 +1,19 @@
+<ion-app>
+  <ion-router-outlet></ion-router-outlet>
+  
+  <!-- Global Bottom Navigation -->
+  <ion-tab-bar slot="bottom" class="tabbar-glass global-tabbar">
+    <ion-tab-button href="/dashboard" routerLink="/dashboard" routerLinkActive="tab-selected">
+      <ion-icon name="home-outline"></ion-icon>
+      <ion-label>Beranda</ion-label>
+    </ion-tab-button>
+    <ion-tab-button href="/bills" routerLink="/bills" routerLinkActive="tab-selected">
+      <ion-icon name="receipt-outline"></ion-icon>
+      <ion-label>Tagihan</ion-label>
+    </ion-tab-button>
+    <ion-tab-button href="/add" routerLink="/add" routerLinkActive="tab-selected">
+      <ion-icon name="add-circle-outline"></ion-icon>
+      <ion-label>Tambah</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-app>

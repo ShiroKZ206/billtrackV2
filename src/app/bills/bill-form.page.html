@@ -1,0 +1,82 @@
+<ion-header class="ion-no-border premium-header">
+  <ion-toolbar class="transparent-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/bills" text="" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="page-title">{{ isEdit ? 'Edit Tagihan' : 'Tambah Tagihan' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+  <div class="page-shell">
+    <div class="form-container">
+
+      <!-- Nama Tagihan -->
+      <div class="input-group">
+        <div class="input-label">
+          <ion-icon name="pencil-outline"></ion-icon>
+          <span>Nama Tagihan</span>
+        </div>
+        <div class="input-wrapper">
+          <ion-input [(ngModel)]="bill.name" type="text" placeholder="Contoh: Listrik Bulanan" mode="md"></ion-input>
+        </div>
+      </div>
+
+      <!-- Jumlah -->
+      <div class="input-group">
+        <div class="input-label">
+          <ion-icon name="wallet-outline"></ion-icon>
+          <span>Nilai Tagihan</span>
+        </div>
+        <div class="input-wrapper amount-input">
+          <span class="currency-prefix">Rp</span>
+          <ion-input [(ngModel)]="bill.amount" type="number" placeholder="0" mode="md"></ion-input>
+        </div>
+      </div>
+
+      <!-- Tanggal Jatuh Tempo -->
+      <div class="input-group">
+        <div class="input-label">
+          <ion-icon name="calendar-outline"></ion-icon>
+          <span>Tanggal Jatuh Tempo</span>
+        </div>
+        <div class="datetime-wrapper">
+          <ion-datetime [(ngModel)]="bill.dueDate" presentation="date" size="cover" mode="ios" class="premium-datetime"
+            min="2020" max="2100"></ion-datetime>
+        </div>
+      </div>
+
+      <!-- Berulang -->
+      <div class="toggle-card">
+        <div class="toggle-info">
+          <ion-icon name="repeat-outline"></ion-icon>
+          <div class="texts">
+            <h3>Tagihan Berulang</h3>
+            <p>Aktifkan jika tagihan ini muncul setiap bulan</p>
+          </div>
+        </div>
+        <ion-toggle [(ngModel)]="bill.recurring" color="primary"></ion-toggle>
+      </div>
+
+      <!-- Catatan -->
+      <div class="input-group">
+        <div class="input-label">
+          <ion-icon name="chatbubble-outline"></ion-icon>
+          <span>Catatan Tambahan (Opsional)</span>
+        </div>
+        <div class="input-wrapper">
+          <ion-textarea [(ngModel)]="bill.note" rows="2" placeholder="Tambahkan detail jika perlu..."
+            mode="md"></ion-textarea>
+        </div>
+      </div>
+
+      <div class="action-footer">
+        <ion-button expand="block" shape="round" class="save-btn" (click)="saveBill()">
+          {{ isEdit ? 'Perbarui Tagihan' : 'Simpan Sekarang' }}
+        </ion-button>
+        <button class="cancel-btn" (click)="cancel()">Batal</button>
+      </div>
+
+    </div>
+  </div>
+</ion-content>

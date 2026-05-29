@@ -1,0 +1,7 @@
+{
+  "name": "billtrack",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

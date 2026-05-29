@@ -1,0 +1,129 @@
+<ion-header class="ion-no-border premium-header">
+  <ion-toolbar class="transparent-toolbar">
+    <div slot="start" class="user-greeting ion-padding-start">
+      <h1 class="app-title">BillTrack</h1>
+    </div>
+    <ion-buttons slot="end" class="ion-padding-end">
+      <ion-button id="notif-trigger" class="notification-btn" fill="clear">
+        <ion-icon slot="icon-only" name="notifications-outline"></ion-icon>
+        <span *ngIf="notifications.length" class="notification-dot"></span>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <div class="header-date">
+    <ion-icon name="calendar-clear-outline"></ion-icon>
+    <span>{{ todayLabel }}</span>
+  </div>
+
+  <!-- Notification Dropdown Popover (Top Pop-up) -->
+  <ion-popover trigger="notif-trigger" side="bottom" alignment="end" class="premium-popover" mode="ios" [dismissOnSelect]="true">
+    <ng-template>
+      <div class="popover-container">
+        <div class="popover-header">
+          <h3>Notifikasi</h3>
+          <ion-badge color="tertiary" mode="ios">{{ notifications.length }}</ion-badge>
+        </div>
+
+        <div *ngIf="notifications.length === 0" class="empty-notif-small">
+          <ion-icon name="notifications-off-outline"></ion-icon>
+          <p>Semua bersih!</p>
+          <span>Tidak ada tagihan mendesak</span>
+        </div>
+
+        <ion-list class="popover-list" lines="none">
+          <ion-item *ngFor="let notification of notifications" class="popover-item" button="true" (click)="goToBills()">
+            <div class="item-indicator" [class.bg-danger]="notification.title.includes('Terlambat')"
+                                       [class.bg-warning]="notification.title.includes('Hari Ini')"
+                                       [class.bg-info]="notification.title.includes('Lagi')"></div>
+            <ion-label>
+              <h2 [class.text-danger]="notification.title.includes('Terlambat')"
+                  [class.text-warning]="notification.title.includes('Hari Ini')"
+                  [class.text-info]="notification.title.includes('Lagi')">
+                {{ notification.title }}
+              </h2>
+              <p>{{ notification.bill.name }} &bull; {{ notification.bill.amount | rupiah }}</p>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </div>
+    </ng-template>
+  </ion-popover>
+</ion-header>
+
+<ion-content fullscreen>
+  <div class="page-shell">
+    <div class="dashboard-card">
+      <div class="dashboard-header">
+        <div>
+          <p class="section-label">Total Tagihan Aktif</p>
+          <h2>{{ totalAmount | rupiah }}</h2>
+        </div>
+        <ion-badge color="warning">{{ progress }}% Lunas</ion-badge>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="progress"></div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <p>Belum Bayar</p>
+        <h3>{{ stats.unpaid }}</h3>
+      </div>
+      <div class="stat-card">
+        <p>Lunas</p>
+        <h3>{{ stats.paid }}</h3>
+      </div>
+      <div class="stat-card">
+        <p>Terlambat</p>
+        <h3>{{ stats.overdue }}</h3>
+      </div>
+    </div>
+
+    <ion-card *ngIf="urgentBills.length > 0" class="alert-card">
+      <ion-card-content>
+        <h3>Tagihan Mendesak</h3>
+        <p>Ada beberapa tagihan yang akan atau sudah jatuh tempo.</p>
+      </ion-card-content>
+    </ion-card>
+
+    <section class="section-block">
+      <div class="section-title">
+        <h3>Segera Jatuh Tempo</h3>
+      </div>
+      <ion-list>
+        <div *ngFor="let bill of urgentBills" class="premium-card-wrapper" (click)="goToBills()">
+          <ion-item lines="none" class="premium-inner-item" button="true">
+            <ion-label>
+              <h2>{{ bill.name }}</h2>
+              <p><ion-icon name="calendar-outline"></ion-icon> Jatuh Tempo: {{ bill.dueDate | dateId }}</p>
+            </ion-label>
+            <ion-badge slot="end" class="item-badge" [color]="getBadgeColor(bill)">{{ bill.paid ? 'Lunas' : 'Segera' }}</ion-badge>
+          </ion-item>
+        </div>
+        <div *ngIf="urgentBills.length === 0" class="premium-card-wrapper empty-row">
+          <p>Tidak ada tagihan mendesak.</p>
+        </div>
+      </ion-list>
+    </section>
+
+    <section class="section-block">
+      <div class="section-title">
+        <h3>Riwayat Terbaru</h3>
+      </div>
+      <ion-list>
+        <div *ngFor="let bill of recentBills" class="premium-card-wrapper" (click)="goToBills()">
+          <ion-item lines="none" class="premium-inner-item" button="true">
+            <ion-label>
+              <h2>{{ bill.name }}</h2>
+              <p><ion-icon name="wallet-outline"></ion-icon> {{ bill.amount | rupiah }} &nbsp;&bull;&nbsp; {{ bill.dueDate | dateId }}</p>
+            </ion-label>
+            <ion-badge slot="end" class="item-badge" [color]="getBadgeColor(bill)">{{ bill.paid ? 'Lunas' : 'Belum Bayar' }}</ion-badge>
+          </ion-item>
+        </div>
+      </ion-list>
+    </section>
+  </div>
+</ion-content>

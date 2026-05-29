@@ -1,0 +1,211 @@
+/* Safe Area Handling for Header */
+.premium-header {
+  --background: var(--tabbar-bg);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border-bottom: 1px solid var(--glass-border);
+  padding-top: var(--safe-area-top);
+}
+
+.transparent-toolbar {
+  --background: transparent;
+  --border-width: 0;
+  padding: 12px 6px 8px;
+}
+
+.page-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+}
+
+.page-shell {
+  padding: 16px 20px 100px;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Input Group Styles */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 4px;
+
+  ion-icon {
+    font-size: 1.1rem;
+    color: var(--ion-color-primary);
+  }
+
+  span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-sub);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+}
+
+.input-wrapper {
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 4px 16px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+
+  &.amount-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .currency-prefix {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      color: var(--ion-color-primary);
+      font-size: 1.1rem;
+    }
+  }
+
+  ion-input, ion-textarea {
+    --padding-start: 0;
+    --padding-end: 0;
+    --padding-top: 12px;
+    --padding-bottom: 12px;
+    --color: var(--text-main);
+    --placeholder-color: var(--text-sub);
+    font-weight: 500;
+    font-size: 1rem;
+  }
+
+  &:focus-within {
+    background: var(--glass-bg);
+    border-color: rgba(252, 163, 17, 0.4);
+    box-shadow: 0 0 15px rgba(252, 163, 17, 0.1);
+  }
+}
+
+/* Datetime Styling */
+.datetime-wrapper {
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  overflow: hidden;
+  padding: 12px;
+}
+
+.premium-datetime {
+  --background: transparent;
+  --color-base: #fff;
+  border-radius: 20px;
+  
+  &::part(calendar-day) {
+    font-family: 'DM Sans', sans-serif;
+  }
+  
+  &::part(calendar-day-active) {
+    background: var(--ion-color-primary);
+    color: #fff;
+    font-weight: 700;
+  }
+}
+
+/* Select Styling */
+.premium-select {
+  --placeholder-color: var(--text-sub);
+  --placeholder-opacity: 1;
+  width: 100%;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+/* Toggle Card */
+.toggle-card {
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(10px);
+
+  .toggle-info {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+
+    ion-icon {
+      font-size: 1.8rem;
+      color: var(--ion-color-primary);
+      background: rgba(252, 163, 17, 0.1);
+      padding: 12px;
+      border-radius: 16px;
+    }
+
+    .texts {
+      h3 {
+        margin: 0 0 4px 0;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text-main);
+      }
+      p {
+        margin: 0;
+        font-size: 0.8rem;
+        color: var(--text-sub);
+      }
+    }
+  }
+}
+
+.action-footer {
+  margin-top: 24px;
+  padding: 0 4px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.save-btn {
+  --background: var(--ion-color-primary);
+  --color: #fff;
+  --box-shadow: 0 8px 24px rgba(252, 163, 17, 0.3);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  height: 58px;
+  font-size: 1.1rem;
+  width: 100%;
+}
+
+.cancel-btn {
+  background: transparent;
+  color: var(--text-sub);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+
+  &:active {
+    background: var(--input-bg);
+    color: var(--text-main);
+  }
+}

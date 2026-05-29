@@ -1,0 +1,102 @@
+<ion-header class="ion-no-border premium-header">
+  <ion-toolbar class="transparent-toolbar">
+    <ion-title slot="start" class="page-title">Daftar Tagihan</ion-title>
+    <ion-buttons slot="end" class="ion-padding-end">
+      <ion-button fill="clear" (click)="exportPdf()" class="header-action-btn">
+        <ion-icon slot="icon-only" name="download-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+  <div class="page-shell">
+    <div class="search-section">
+      <div class="search-input-wrapper">
+        <ion-icon name="search-outline" class="search-icon"></ion-icon>
+        <ion-input
+          placeholder="Cari nama tagihan..."
+          [(ngModel)]="searchQuery"
+          (ionInput)="applyFilters()"
+          mode="md"
+          class="custom-search-input"
+        ></ion-input>
+      </div>
+      <button class="sort-btn" (click)="openSortMenu()">
+        <ion-icon name="options-outline"></ion-icon>
+      </button>
+    </div>
+
+    <ion-segment [value]="filter" (ionChange)="filter = $any($event.detail.value); applyFilters();" class="premium-segment" mode="ios">
+      <ion-segment-button value="all">
+        <ion-label>Semua</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="unpaid">
+        <ion-label>Belum Bayar</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="paid">
+        <ion-label>Lunas</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="overdue">
+        <ion-label>Terlambat</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <div *ngIf="filteredBills.length === 0" class="empty-state">
+      <ion-icon name="receipt-outline"></ion-icon>
+      <p>Tidak ada tagihan yang ditemukan.</p>
+      <ion-button fill="clear" color="primary" (click)="goToAdd()">Buat Tagihan Baru</ion-button>
+    </div>
+
+    <div class="bill-list">
+      <div *ngFor="let bill of filteredBills" class="premium-bill-card" [class.is-paid]="bill.paid">
+        <div class="card-glow"></div>
+        <div class="card-main">
+          <div class="card-header">
+            <ion-badge [color]="getStatusColor(bill)" mode="ios">{{ getStatus(bill) }}</ion-badge>
+          </div>
+          
+          <div class="card-body">
+            <h2 class="bill-name">{{ bill.name }}</h2>
+            <div class="amount-row">
+              <span class="value">{{ bill.amount | rupiah }}</span>
+            </div>
+            
+            <div class="info-row">
+              <div class="info-item">
+                <ion-icon name="calendar-outline"></ion-icon>
+                <span>{{ bill.dueDate | dateId }}</span>
+              </div>
+              <div class="info-item">
+                <ion-icon [name]="bill.recurring ? 'repeat' : 'flash-outline'"></ion-icon>
+                <span>{{ bill.recurring ? 'Berulang' : 'Sekali' }}</span>
+              </div>
+            </div>
+
+            <p *ngIf="bill.note" class="bill-note">
+              <ion-icon name="chatbox-ellipses-outline"></ion-icon>
+              {{ bill.note }}
+            </p>
+          </div>
+
+          <div class="card-actions">
+            <button class="action-btn pay-btn" [class.paid]="bill.paid" (click)="markPaid(bill)">
+              <ion-icon [name]="bill.paid ? 'refresh-outline' : 'checkmark-circle-outline'"></ion-icon>
+              <span>{{ bill.paid ? 'Batalkan' : 'Bayar' }}</span>
+            </button>
+            <div class="action-divider"></div>
+            <button class="action-btn edit-btn" (click)="goToEdit(bill)">
+              <ion-icon name="create-outline"></ion-icon>
+              <span>Edit</span>
+            </button>
+            <div class="action-divider"></div>
+            <button class="action-btn delete-btn" (click)="confirmDelete(bill)">
+              <ion-icon name="trash-outline"></ion-icon>
+              <span>Hapus</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>
